@@ -10,7 +10,6 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.json.JSONObject
 
@@ -32,6 +31,9 @@ class UserData(private val context: Context) {
     private val lastReadKey = stringPreferencesKey("last_read")
     private val fontKey = floatPreferencesKey("font_scale")
     private val darkKey = booleanPreferencesKey("dark_mode")
+    private val themeModeKey = stringPreferencesKey("theme_mode")
+    private val dynamicKey = booleanPreferencesKey("dynamic_color")
+    private val themeModeKey = stringPreferencesKey("theme_mode")
     private val translationKey = stringPreferencesKey("translation")
     private val bgColorKey = stringPreferencesKey("bg_color_name")
     private val bgTranspKey = floatPreferencesKey("bg_transparency")
@@ -72,24 +74,34 @@ class UserData(private val context: Context) {
         context.dataStore.data.map { it[lastReadKey] }
     val fontFlow: Flow<Float> =
         context.dataStore.data.map { it[fontKey] ?: 1.0f }
-    val darkFlow: Flow<Boolean> =
-        context.dataStore.data.map { it[darkKey] ?: false }
-    val notesFlow: Flow<Map<String, String>> =
+    /** Tema: "system" (automático, por defecto), "light" u "dark".
+     *  Si el usuario ya había elegido modo oscuro/claro en la 1.6, se respeta. */
+    val themeModeFlow: Flow<String> =
         context.dataStore.data.map { prefs ->
-            val raw = prefs[notesKey] ?: return@map emptyMap<String, String>()
-            try {
-                val obj = JSONObject(raw)
-                val out = mutableMapOf<String, String>()
-                val keys = obj.keys()
-                while (keys.hasNext()) {
-                    val k = keys.next()
-                    out[k] = obj.getString(k)
-                }
-                out
-            } catch (e: Exception) {
-                emptyMap()
+            prefs[themeModeKey] ?: when (prefs[darkKey]) {
+                true -> "dark"
+                false -> "light"
+                null -> "system"
             }
         }
+    val notesFlow: Flow<Map<String, String>> =
+        context.dataStore.data.map { prefs -> parseNotes(prefs[notesKey]) }
+
+    private fun parseNotes(raw: String?): Map<String, String> {
+        if (raw == null) return emptyMap()
+        return try {
+            val obj = JSONObject(raw)
+            val out = LinkedHashMap<String, String>()
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                out[k] = obj.getString(k)
+            }
+            out
+        } catch (e: Exception) {
+            emptyMap()
+        }
+    }
 
     suspend fun toggleFavorite(ref: String) {
         context.dataStore.edit { prefs ->
@@ -100,11 +112,13 @@ class UserData(private val context: Context) {
     }
 
     suspend fun saveNote(ref: String, text: String) {
-        val current = notesFlow.first().toMutableMap()
-        if (text.isBlank()) current.remove(ref) else current[ref] = text
-        val obj = JSONObject()
-        current.forEach { (k, v) -> obj.put(k, v) }
-        context.dataStore.edit { it[notesKey] = obj.toString() }
+        context.dataStore.edit { prefs ->
+            val current = parseNotes(prefs[notesKey]).toMutableMap()
+            if (text.isBlank()) current.remove(ref) else current[ref] = text.trim()
+            val obj = JSONObject()
+            current.forEach { (k, v) -> obj.put(k, v) }
+            prefs[notesKey] = obj.toString()
+        }
     }
 
     suspend fun toggleRead(chapterKey: String) {
@@ -123,8 +137,13 @@ class UserData(private val context: Context) {
         context.dataStore.edit { it[fontKey] = scale.coerceIn(0.8f, 1.6f) }
     }
 
-    suspend fun setDarkMode(dark: Boolean) {
-        context.dataStore.edit { it[darkKey] = dark }
+    suspend fun setThemeMode(mode: String) {
+        val value = when (mode) {
+            "dark" -> "dark"
+            "light" -> "light"
+            else -> "system"
+        }
+        context.dataStore.edit { it[themeModeKey] = value }
     }
 
     suspend fun setTranslation(translation: String) {
@@ -154,6 +173,17 @@ class UserData(private val context: Context) {
         context.dataStore.edit {
             it[textColorKey] = name
             it[textTranspKey] = transparency.coerceIn(0f, 1f)
+        }
+    }
+
+    suspend fun resetColors() {
+        context.dataStore.edit {
+            it[bgColorKey] = "Original"
+            it[bgTranspKey] = 0f
+            it[cardColorKey] = "Original"
+            it[cardTranspKey] = 0f
+            it[textColorKey] = "Original"
+            it[textTranspKey] = 0f
         }
     }
 }

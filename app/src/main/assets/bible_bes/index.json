@@ -6,7 +6,7 @@
    "testament": "AT",
    "chapters": 50,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "EXO",
@@ -14,7 +14,7 @@
    "testament": "AT",
    "chapters": 40,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "LEV",
@@ -22,7 +22,7 @@
    "testament": "AT",
    "chapters": 27,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "NUM",
@@ -30,7 +30,7 @@
    "testament": "AT",
    "chapters": 36,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "DEU",
@@ -38,7 +38,7 @@
    "testament": "AT",
    "chapters": 34,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "JOS",
@@ -46,7 +46,7 @@
    "testament": "AT",
    "chapters": 24,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "JDG",
@@ -54,7 +54,7 @@
    "testament": "AT",
    "chapters": 21,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "RUT",
@@ -62,7 +62,7 @@
    "testament": "AT",
    "chapters": 4,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "1SA",
@@ -70,7 +70,7 @@
    "testament": "AT",
    "chapters": 31,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "2SA",
@@ -78,7 +78,7 @@
    "testament": "AT",
    "chapters": 24,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "1KI",
@@ -86,7 +86,7 @@
    "testament": "AT",
    "chapters": 22,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "2KI",
@@ -94,7 +94,7 @@
    "testament": "AT",
    "chapters": 25,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "1CH",
@@ -102,7 +102,7 @@
    "testament": "AT",
    "chapters": 29,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "2CH",
@@ -110,7 +110,7 @@
    "testament": "AT",
    "chapters": 36,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "EZR",
@@ -118,7 +118,7 @@
    "testament": "AT",
    "chapters": 10,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "NEH",
@@ -126,7 +126,7 @@
    "testament": "AT",
    "chapters": 13,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "EST",
@@ -134,7 +134,7 @@
    "testament": "AT",
    "chapters": 10,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "JOB",
@@ -142,7 +142,7 @@
    "testament": "AT",
    "chapters": 42,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "PSA",
@@ -150,7 +150,7 @@
    "testament": "AT",
    "chapters": 150,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "PRO",
@@ -158,7 +158,7 @@
    "testament": "AT",
    "chapters": 31,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "ECC",
@@ -166,7 +166,7 @@
    "testament": "AT",
    "chapters": 12,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "SNG",
@@ -174,7 +174,7 @@
    "testament": "AT",
    "chapters": 8,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "ISA",
@@ -182,7 +182,7 @@
    "testament": "AT",
    "chapters": 66,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "JER",
@@ -190,7 +190,7 @@
    "testament": "AT",
    "chapters": 52,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "LAM",
@@ -198,7 +198,7 @@
    "testament": "AT",
    "chapters": 5,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "EZK",
@@ -206,7 +206,7 @@
    "testament": "AT",
    "chapters": 48,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "DAN",
@@ -214,7 +214,7 @@
    "testament": "AT",
    "chapters": 12,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "HOS",
@@ -222,7 +222,7 @@
    "testament": "AT",
    "chapters": 14,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "JOL",
@@ -230,7 +230,7 @@
    "testament": "AT",
    "chapters": 3,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "AMO",
@@ -238,7 +238,7 @@
    "testament": "AT",
    "chapters": 9,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "OBA",
@@ -246,7 +246,7 @@
    "testament": "AT",
    "chapters": 1,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "JON",
@@ -254,7 +254,7 @@
    "testament": "AT",
    "chapters": 4,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "MIC",
@@ -262,7 +262,7 @@
    "testament": "AT",
    "chapters": 7,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "NAM",
@@ -270,7 +270,7 @@
    "testament": "AT",
    "chapters": 3,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "HAB",
@@ -278,7 +278,7 @@
    "testament": "AT",
    "chapters": 3,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "ZEP",
@@ -286,7 +286,7 @@
    "testament": "AT",
    "chapters": 3,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "HAG",
@@ -294,7 +294,7 @@
    "testament": "AT",
    "chapters": 2,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "ZEC",
@@ -302,7 +302,7 @@
    "testament": "AT",
    "chapters": 14,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "MAL",
@@ -310,7 +310,7 @@
    "testament": "AT",
    "chapters": 4,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "MAT",
@@ -318,7 +318,7 @@
    "testament": "NT",
    "chapters": 28,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "MRK",
@@ -326,7 +326,7 @@
    "testament": "NT",
    "chapters": 16,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "LUK",
@@ -334,7 +334,7 @@
    "testament": "NT",
    "chapters": 24,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "JHN",
@@ -342,7 +342,7 @@
    "testament": "NT",
    "chapters": 21,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "ACT",
@@ -350,7 +350,7 @@
    "testament": "NT",
    "chapters": 28,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "ROM",
@@ -358,7 +358,7 @@
    "testament": "NT",
    "chapters": 16,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "1CO",
@@ -366,7 +366,7 @@
    "testament": "NT",
    "chapters": 16,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "2CO",
@@ -374,7 +374,7 @@
    "testament": "NT",
    "chapters": 13,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "GAL",
@@ -382,7 +382,7 @@
    "testament": "NT",
    "chapters": 6,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "EPH",
@@ -390,7 +390,7 @@
    "testament": "NT",
    "chapters": 6,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "PHP",
@@ -398,7 +398,7 @@
    "testament": "NT",
    "chapters": 4,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "COL",
@@ -406,7 +406,7 @@
    "testament": "NT",
    "chapters": 4,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "1TH",
@@ -414,7 +414,7 @@
    "testament": "NT",
    "chapters": 5,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "2TH",
@@ -422,7 +422,7 @@
    "testament": "NT",
    "chapters": 3,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "1TI",
@@ -430,7 +430,7 @@
    "testament": "NT",
    "chapters": 6,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "2TI",
@@ -438,7 +438,7 @@
    "testament": "NT",
    "chapters": 4,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "TIT",
@@ -446,7 +446,7 @@
    "testament": "NT",
    "chapters": 3,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "PHM",
@@ -454,7 +454,7 @@
    "testament": "NT",
    "chapters": 1,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "HEB",
@@ -462,7 +462,7 @@
    "testament": "NT",
    "chapters": 13,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "JAS",
@@ -470,7 +470,7 @@
    "testament": "NT",
    "chapters": 5,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "1PE",
@@ -478,7 +478,7 @@
    "testament": "NT",
    "chapters": 5,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "2PE",
@@ -486,7 +486,7 @@
    "testament": "NT",
    "chapters": 3,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "1JN",
@@ -494,7 +494,7 @@
    "testament": "NT",
    "chapters": 5,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "2JN",
@@ -502,7 +502,7 @@
    "testament": "NT",
    "chapters": 1,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "3JN",
@@ -510,7 +510,7 @@
    "testament": "NT",
    "chapters": 1,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "JUD",
@@ -518,7 +518,7 @@
    "testament": "NT",
    "chapters": 1,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   },
   {
    "id": "REV",
@@ -526,7 +526,7 @@
    "testament": "NT",
    "chapters": 22,
    "source": "bes",
-   "sourceLabel": "Biblia en Español Sencillo (dominio público)"
+   "sourceLabel": "Biblia Sencilla Católica (dominio público)"
   }
  ]
 }

@@ -10,7 +10,7 @@ Uso:
 
 Formato de salida por libro (igual que assets/bible/GEN.json):
     {"id", "name", "testament", "source": "bes",
-     "sourceLabel": "Biblia en Español Sencillo (dominio público)",
+     "sourceLabel": "Biblia Sencilla Católica (dominio público)",
      "chapterSources": ["bes", ...], "chapters": [[versículo, ...], ...]}
 
 Reglas de limpieza USFM:
@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 SOURCE = "bes"
-SOURCE_LABEL = "Biblia en Español Sencillo (dominio público)"
+SOURCE_LABEL = "Biblia Sencilla Católica (dominio público)"
 
 # Nombres y testamento del canon, tomados de assets/bible/index.json
 # (se pasan como argumento para no duplicar la lista aquí).

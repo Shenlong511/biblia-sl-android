@@ -1,7 +1,6 @@
 package com.fran.bibliacatolica
 
 import android.content.Context
-import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Calendar
 
@@ -10,15 +9,12 @@ import java.util.Calendar
  * Tres traducciones offline:
  *  - "vbl": Versión Biblia Libre (+ Santa Biblia libre para los
  *    deuterocanónicos y Daniel 13-14), en assets/bible/.
- *  - "rv1909": Reina-Valera 1909 (dominio público), en
- *    assets/bible_rv1909/. Solo tiene 66 libros: los 7
- *    deuterocanónicos y Daniel 13-14 se leen de assets/bible/
- *    (Santa Biblia libre para el mundo), igual que con la VBL.
- *  - "bes": Biblia en Español Sencillo (dominio público), en
- *    assets/bible_bes/. También 66 libros, con los deuterocanónicos
- *    y Daniel 13-14 desde assets/bible/, igual que la RV1909.
- * Cada libro se carga bajo demanda y se guarda en una caché pequeña
- * (máximo 3 libros en memoria) para no cargar toda la Biblia a la vez.
+ *  - "rv1909": Reina-Valera 1909 (dominio público), en assets/bible_rv1909/.
+ *  - "bes": Biblia Sencilla Católica (66 libros de la Biblia en Español
+ *    Sencillo + deuterocanónicos de la Santa Biblia libre), en assets/bible_bes/.
+ *
+ * v1.7: la caché es segura entre hilos (la búsqueda corre en segundo plano) y
+ * ya no vuelve a unir Daniel 13-14 cada vez (en 1.6 salían 16 capítulos).
  */
 class BibleRepository(private val context: Context) {
 
@@ -27,17 +23,33 @@ class BibleRepository(private val context: Context) {
         const val TRANSLATION_RV1909 = "rv1909"
         const val TRANSLATION_BES = "bes"
 
-        /** Libros que la RV1909 y la BES no tienen: siempre se leen de spablm. */
-        val DEUTEROCANONICAL_IDS = setOf(
-            "TOB", "JDT", "WIS", "SIR", "BAR", "1MA", "2MA"
-        )
+        val DEUTEROCANONICAL_IDS = setOf("TOB", "JDT", "WIS", "SIR", "BAR", "1MA", "2MA")
 
         fun translationLabel(translation: String): String =
             when (translation) {
                 TRANSLATION_RV1909 -> "Reina-Valera 1909"
-                TRANSLATION_BES -> "Biblia en Español Sencillo"
+                TRANSLATION_BES -> "Biblia Sencilla Católica"
                 else -> "Versión Biblia Libre"
             }
+
+        /** Letras sin acento y en minúscula, sin cambiar el largo del texto
+         *  (para buscar sin importar acentos y poder resaltar). */
+        fun fold(s: String): String {
+            val sb = StringBuilder(s.length)
+            for (c in s) {
+                sb.append(
+                    when (c) {
+                        'á', 'Á', 'à', 'À' -> 'a'
+                        'é', 'É', 'è', 'È' -> 'e'
+                        'í', 'Í', 'ì', 'Ì' -> 'i'
+                        'ó', 'Ó', 'ò', 'Ò' -> 'o'
+                        'ú', 'Ú', 'ù', 'Ù', 'ü', 'Ü' -> 'u'
+                        else -> c.lowercaseChar()
+                    }
+                )
+            }
+            return sb.toString()
+        }
     }
 
     val books: List<BookInfo> by lazy { loadIndex() }
@@ -45,9 +57,8 @@ class BibleRepository(private val context: Context) {
     private val cache = LinkedHashMap<String, Book>()
 
     private fun loadIndex(): List<BookInfo> {
-        val text = context.assets.open("bible/index.json").bufferedReader().readText()
-        val root = JSONObject(text)
-        val arr = root.getJSONArray("books")
+        val text = context.assets.open("bible/index.json").bufferedReader().use { it.readText() }
+        val arr = JSONObject(text).getJSONArray("books")
         val out = mutableListOf<BookInfo>()
         for (i in 0 until arr.length()) {
             val o = arr.getJSONObject(i)
@@ -67,82 +78,75 @@ class BibleRepository(private val context: Context) {
 
     fun bookById(id: String): BookInfo? = books.firstOrNull { it.id == id }
 
-    /**
-     * Carga un libro en la traducción pedida.
-     *  - RV1909 o BES + libro deuterocanónico: se devuelve el libro de
-     *    assets/bible/ (Santa Biblia libre), con su fuente spablm.
-     *  - RV1909 o BES + Daniel: 12 capítulos de la traducción + Daniel
-     *    13-14 de assets/bible/ (Santa Biblia libre), igual que la VBL.
-     *  - Cualquier fallo al leer la traducción: se usa la VBL, para que el
-     *    lector nunca quede vacío.
-     */
-    fun loadBook(id: String, translation: String = TRANSLATION_VBL): Book? {
-        if (translation == TRANSLATION_RV1909 || translation == TRANSLATION_BES) {
-            val dir = if (translation == TRANSLATION_RV1909) "bible_rv1909" else "bible_bes"
-            val key = "$translation:$id"
-            if (id in DEUTEROCANONICAL_IDS) return loadBookFromAssets("bible/$id.json", "vbl:$id")
-            val alt = loadBookFromAssets("$dir/$id.json", key)
-                ?: return loadBookFromAssets("bible/$id.json", "vbl:$id")
-            if (id == "DAN") {
-                val spablm = loadBookFromAssets("bible/DAN.json", "vbl:DAN")
-                if (spablm != null && spablm.chapters.size == 14) {
-                    val chapters = alt.chapters + spablm.chapters.subList(12, 14)
-                    val sources = alt.chapterSources + listOf("spablm", "spablm")
-                    val label = if (translation == TRANSLATION_RV1909)
-                        "Reina-Valera 1909 (caps. 1–12) + Santa Biblia libre para el mundo (caps. 13–14, Susana y Bel)"
-                    else
-                        "Biblia en Español Sencillo (caps. 1–12) + Santa Biblia libre para el mundo (caps. 13–14, Susana y Bel)"
-                    val info = alt.info.copy(
-                        chapters = 14,
-                        source = "$translation+spablm",
-                        sourceLabel = label
-                    )
-                    val merged = Book(info, chapters, sources)
-                    cache[key] = merged
-                    return merged
-                }
-            }
-            return alt
+    /** Posición del libro en el orden canónico (para ordenar guardados). */
+    fun bookOrder(id: String): Int = books.indexOfFirst { it.id == id }.let { if (it < 0) 999 else it }
+
+    /** Lee y convierte un JSON de assets. No usa la caché. */
+    private fun readBook(assetPath: String): Book? = try {
+        val text = context.assets.open(assetPath).bufferedReader().use { it.readText() }
+        val root = JSONObject(text)
+        val chaptersJson = root.getJSONArray("chapters")
+        val info = BookInfo(
+            id = root.getString("id"),
+            name = root.getString("name"),
+            testament = root.getString("testament"),
+            chapters = chaptersJson.length(),
+            source = root.getString("source"),
+            sourceLabel = root.getString("sourceLabel")
+        )
+        val chapters = ArrayList<List<String>>(chaptersJson.length())
+        for (c in 0 until chaptersJson.length()) {
+            val vj = chaptersJson.getJSONArray(c)
+            val verses = ArrayList<String>(vj.length())
+            for (v in 0 until vj.length()) verses.add(vj.getString(v))
+            chapters.add(verses)
         }
-        return loadBookFromAssets("bible/$id.json", "vbl:$id")
+        val sources = ArrayList<String>()
+        if (root.has("chapterSources")) {
+            val s = root.getJSONArray("chapterSources")
+            for (i in 0 until s.length()) sources.add(s.getString(i))
+        }
+        Book(info, chapters, sources)
+    } catch (e: Exception) {
+        null
     }
 
-    private fun loadBookFromAssets(assetPath: String, cacheKey: String): Book? {
-        cache[cacheKey]?.let { return it }
-        return try {
-            val text = context.assets.open(assetPath).bufferedReader().readText()
-            val root = JSONObject(text)
-            val info = BookInfo(
-                id = root.getString("id"),
-                name = root.getString("name"),
-                testament = root.getString("testament"),
-                chapters = root.getJSONArray("chapters").length(),
-                source = root.getString("source"),
-                sourceLabel = root.getString("sourceLabel")
-            )
-            val chaptersJson = root.getJSONArray("chapters")
-            val chapters = mutableListOf<List<String>>()
-            for (c in 0 until chaptersJson.length()) {
-                val versesJson = chaptersJson.getJSONArray(c)
-                val verses = mutableListOf<String>()
-                for (v in 0 until versesJson.length()) verses.add(versesJson.getString(v))
-                chapters.add(verses)
-            }
-            val sources = mutableListOf<String>()
-            if (root.has("chapterSources")) {
-                val s = root.getJSONArray("chapterSources")
-                for (i in 0 until s.length()) sources.add(s.getString(i))
-            }
-            val book = Book(info, chapters, sources)
-            if (cache.size >= 3) {
-                val oldest = cache.keys.first()
-                cache.remove(oldest)
-            }
-            cache[cacheKey] = book
-            book
-        } catch (e: Exception) {
-            null
+    /** Construye el libro pedido (sin caché). */
+    private fun buildBook(id: String, translation: String): Book? {
+        if (translation != TRANSLATION_RV1909 && translation != TRANSLATION_BES) {
+            return readBook("bible/$id.json")
         }
+        if (id in DEUTEROCANONICAL_IDS) return readBook("bible/$id.json")
+        val dir = if (translation == TRANSLATION_RV1909) "bible_rv1909" else "bible_bes"
+        val alt = readBook("$dir/$id.json") ?: return readBook("bible/$id.json")
+        if (id == "DAN") {
+            val spablm = readBook("bible/DAN.json")
+            if (spablm != null && spablm.chapters.size == 14 && alt.chapters.size == 12) {
+                val label = if (translation == TRANSLATION_RV1909)
+                    "Reina-Valera 1909 (caps. 1–12) + Santa Biblia libre para el mundo (caps. 13–14, Susana y Bel)"
+                else
+                    "Biblia Sencilla Católica (caps. 1–12) + Santa Biblia libre para el mundo (caps. 13–14, Susana y Bel)"
+                val info = alt.info.copy(chapters = 14, source = "$translation+spablm", sourceLabel = label)
+                return Book(
+                    info,
+                    alt.chapters + spablm.chapters.subList(12, 14),
+                    alt.chapterSources + listOf("spablm", "spablm")
+                )
+            }
+        }
+        return alt
+    }
+
+    /** Carga un libro (con caché de 4 libros, segura entre hilos). */
+    fun loadBook(id: String, translation: String = TRANSLATION_VBL): Book? {
+        val key = "$translation:$id"
+        synchronized(cache) { cache[key]?.let { return it } }
+        val book = buildBook(id, translation) ?: return null
+        synchronized(cache) {
+            if (cache.size >= 4) cache.remove(cache.keys.first())
+            cache[key] = book
+        }
+        return book
     }
 
     fun getVerse(bookId: String, chapter: Int, verse: Int, translation: String = TRANSLATION_VBL): VerseRef? {
@@ -173,22 +177,22 @@ class BibleRepository(private val context: Context) {
     }
 
     /**
-     * Búsqueda offline. Primero intenta interpretar la consulta como una
-     * cita ("Juan 3", "Génesis 1:1", "Salmos 23"). Si no es una cita,
-     * busca el texto versículo por versículo, libro por libro, y se
-     * detiene al llegar a 100 resultados para no tardar demasiado.
+     * Búsqueda offline: primero como cita ("Juan 3", "Jn 3:16"); si no, texto
+     * sin importar mayúsculas ni acentos. No usa la caché (no la satura) y se
+     * detiene en 100 resultados.
      */
     fun search(query: String, translation: String = TRANSLATION_VBL): List<VerseRef> {
         val q = query.trim()
         if (q.isEmpty()) return emptyList()
         parseReference(q, translation)?.let { return it }
-        val needle = q.lowercase()
+        val needle = fold(q)
         val out = mutableListOf<VerseRef>()
         for (info in books) {
-            val book = loadBook(info.id, translation) ?: continue
+            val book = synchronized(cache) { cache["$translation:${info.id}"] }
+                ?: buildBook(info.id, translation) ?: continue
             for ((ci, verses) in book.chapters.withIndex()) {
                 for ((vi, text) in verses.withIndex()) {
-                    if (text.lowercase().contains(needle)) {
+                    if (fold(text).contains(needle)) {
                         out.add(VerseRef(info.id, info.name, ci + 1, vi + 1, text))
                         if (out.size >= 100) return out
                     }
@@ -198,34 +202,28 @@ class BibleRepository(private val context: Context) {
         return out
     }
 
-    private fun parseReference(q: String, translation: String = TRANSLATION_VBL): List<VerseRef>? {
-        // Formatos: "Juan 3", "Juan 3:16", "Génesis 1:1", "Salmos 23:1-3"
+    private fun parseReference(q: String, translation: String): List<VerseRef>? {
         val m = Regex("""^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?$""").matchEntire(q) ?: return null
-        val namePart = m.groupValues[1].trim()
+        val namePart = fold(m.groupValues[1].trim()).replace(".", "")
         val chapter = m.groupValues[2].toIntOrNull() ?: return null
         val vFrom = m.groupValues[3].toIntOrNull()
         val vTo = m.groupValues[4].toIntOrNull() ?: vFrom
-        val info = books.firstOrNull { it.name.equals(namePart, ignoreCase = true) }
-            ?: books.firstOrNull { it.name.lowercase().startsWith(namePart.lowercase()) }
+        val info = books.firstOrNull { fold(it.name) == namePart }
+            ?: books.firstOrNull { fold(it.name).startsWith(namePart) }
+            ?: books.firstOrNull { fold(it.name).replace(" ", "") == namePart.replace(" ", "") }
             ?: return null
         val book = loadBook(info.id, translation) ?: return null
         if (chapter !in 1..book.chapters.size) return null
         val verses = book.chapters[chapter - 1]
         val out = mutableListOf<VerseRef>()
         if (vFrom == null) {
-            for ((i, t) in verses.withIndex()) out.add(VerseRef(info.id, info.name, chapter, i + 1, t))
+            for ((i, t) in verses.withIndex()) if (t.isNotBlank()) out.add(VerseRef(info.id, info.name, chapter, i + 1, t))
         } else {
             for (v in vFrom..(vTo ?: vFrom)) {
-                if (v in 1..verses.size) out.add(VerseRef(info.id, info.name, chapter, v, verses[v - 1]))
+                if (v in 1..verses.size && verses[v - 1].isNotBlank())
+                    out.add(VerseRef(info.id, info.name, chapter, v, verses[v - 1]))
             }
         }
-        return out
-    }
-
-    @Suppress("unused")
-    fun toJsonArray(a: JSONArray): List<String> {
-        val out = mutableListOf<String>()
-        for (i in 0 until a.length()) out.add(a.getString(i))
         return out
     }
 }

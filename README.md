@@ -10,8 +10,9 @@ favoritos o notas.
 
 - **Traducción principal:** Versión Biblia Libre (VBL), en español moderno.
 - **Segunda traducción:** Reina-Valera 1909 (RV1909), en español clásico,
-  también guardada dentro de la app. Se cambia en **Ajustes** o en el
-  lector (dos botones arriba de Anterior / Marcar leído / Siguiente).
+  y **tercera:** Biblia Sencilla Católica (BES), también guardadas dentro
+  de la app. Se cambian en **Inicio**, en **Ajustes** o en el lector
+  (menú ⋮ de la barra superior).
   La elección se guarda en el teléfono y se aplica al lector, al
   versículo del día, a la búsqueda y a los guardados. La VBL sigue
   siendo la traducción por defecto.
@@ -23,6 +24,7 @@ favoritos o notas.
   mostrando la Santa Biblia libre, sin romperse ni quedar vacíos.
 - **Daniel 13–14** (Susana y Bel) también vienen de la Santa Biblia
   libre para el mundo, por la misma razón.
+- **Novedades de la 1.7:** ver `CHANGELOG-1.7.md`.
 - Pantallas: Inicio con versículo del día, Antiguo Testamento,
   Nuevo Testamento, lista de capítulos, lector con versículos
   numerados, búsqueda offline, Favoritos, Notas por versículo,
@@ -104,7 +106,7 @@ libro (ver `VERIFICATION.md`).
 
 - Paquete: `com.fran.bibliacatolica`
 - Lenguaje: Kotlin con Jetpack Compose
-- minSdk 24 (Android 7.0 o superior), targetSdk 34
+- minSdk 24 (Android 7.0 o superior), targetSdk 34, versión 1.7 (versionCode 8)
 - Sin permiso de internet en la app: todo el texto vive en
   `app/src/main/assets/bible/` (VBL + Santa Biblia libre) y en
   `app/src/main/assets/bible_rv1909/` (Reina-Valera 1909), como archivos

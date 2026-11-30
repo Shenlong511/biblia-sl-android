@@ -210,3 +210,13 @@ esas fuentes públicas y se comprobó libro por libro.
   (VBL 35.283 versículos, RV1909 31.102 versículos) ni en el resto.
 - NO VERIFICADO AQUÍ: compilación en GitHub Actions ni prueba visual
   en teléfono; eso lo comprueba Fran tras instalar la APK nueva.
+
+## Novedades versión 1.7
+
+- Corregido: Daniel con RV1909/Sencilla mostraba 16 capítulos al abrirlo por segunda vez.
+- Corregido: el título/barra se trababa al deslizar (ciclo de esconder/mostrar barra).
+- Interfaz Material 3: barra superior que se esconde suave, barra inferior de
+  navegación, lector con deslizar entre capítulos, hoja inferior para notas,
+  tema Sistema/Claro/Oscuro y colores del sistema.
+- "Biblia en Español Sencillo" ahora se llama "Biblia Sencilla Católica".
+- NO COMPILADO AQUÍ (sin Android SDK ni red): compilar en GitHub Actions.

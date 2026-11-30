@@ -2,7 +2,10 @@
 
 Esta app usa únicamente traducciones libres o de dominio público.
 No usa la Biblia Latinoamericana ni la Biblia de Jerusalén, que
-tienen derechos de autor.
+tienen derechos de autor. Tampoco incluye la Reina-Valera 1960 (©
+Sociedades Bíblicas Unidas): sigue protegida y necesita permiso para
+distribuirse dentro de una app. La Reina-Valera de dominio público
+que sí se incluye es la de 1909.
 
 ## Versión Biblia Libre (VBL) — 66 libros
 
@@ -51,3 +54,12 @@ tienen derechos de autor.
 
 - Proyecto Android en Kotlin con Jetpack Compose, creado para Fran.
 - El código de la app es original para este proyecto.
+
+## Biblia Sencilla Católica
+
+- **Texto:** Biblia en Español Sencillo (66 libros), eBible.org (`spabes`),
+  más los 7 libros deuterocanónicos y Daniel 13–14 de la Santa Biblia libre
+  para el mundo (`spablm`), para completar los 73 libros del canon católico.
+- **Conversión:** `tools/convert_bes.py`.
+- Antes de publicar la app fuera de uso personal, confirma la licencia en
+  https://ebible.org/details.php?id=spabes (no se pudo verificar desde aquí).

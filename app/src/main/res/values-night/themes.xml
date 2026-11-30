@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Con el teléfono en modo oscuro, la ventana arranca oscura (sin
+         destello blanco al abrir la app). -->
+    <style name="Theme.BibliaCatolica" parent="android:Theme.Material.NoActionBar" />
+</resources>
