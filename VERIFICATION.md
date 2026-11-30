@@ -218,3 +218,7 @@ esas fuentes públicas y se comprobó libro por libro.
 - Barra inferior, lector con deslizar entre capítulos, hoja inferior de notas,
   tema Sistema/Claro/Oscuro, colores del sistema, búsqueda sin acentos.
 - "Biblia en Español Sencillo" ahora es "Biblia Sencilla Católica".
+
+## Novedades versión 1.8
+
+- Inicio sin la barra con el texto "Biblia SL": el banner queda libre arriba. La donación sigue en un corazón sobre el banner.

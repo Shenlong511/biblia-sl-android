@@ -158,13 +158,14 @@ fun TopLevelScaffold(
     current: String,
     nav: NavHostController,
     onDonate: () -> Unit,
+    showTopBar: Boolean = true,
     content: @Composable (PaddingValues) -> Unit
 ) {
     val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
-            TopAppBar(
+            if (showTopBar) TopAppBar(
                 title = { Text(title, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 actions = {
                     IconButton(onClick = onDonate) {
@@ -224,7 +225,8 @@ fun HomeScreen(
     }
     val lastRead by userData.lastReadFlow.collectAsState(initial = null)
 
-    TopLevelScaffold("Biblia SL", "home", nav, onDonate) { pad ->
+    // 1.8: Inicio sin barra de texto arriba; el banner queda libre.
+    TopLevelScaffold("Biblia SL", "home", nav, onDonate, showTopBar = false) { pad ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(pad),
             contentPadding = PaddingValues(16.dp),
@@ -232,12 +234,22 @@ fun HomeScreen(
         ) {
             // El título ahora es parte de la lista: se desliza con ella, sin trabarse.
             item {
-                Image(
-                    painter = painterResource(id = R.drawable.title_biblia_sl),
-                    contentDescription = "Biblia SL",
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).clip(RoundedCornerShape(24.dp)),
-                    contentScale = ContentScale.Crop
-                )
+                Box {
+                    Image(
+                        painter = painterResource(id = R.drawable.title_biblia_sl),
+                        contentDescription = "Biblia SL",
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).clip(RoundedCornerShape(24.dp)),
+                        contentScale = ContentScale.Crop
+                    )
+                    // Acceso a la donación sobre el banner (antes estaba en la barra).
+                    IconButton(
+                        onClick = onDonate,
+                        modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
+                            .background(Color.Black.copy(alpha = 0.35f), CircleShape)
+                    ) {
+                        Icon(Icons.Default.Favorite, contentDescription = "Donación", tint = Color.White)
+                    }
+                }
             }
             item {
                 ElevatedCard(modifier = Modifier.fillMaxWidth()) {
