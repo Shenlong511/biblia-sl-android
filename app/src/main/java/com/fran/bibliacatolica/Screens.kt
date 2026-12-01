@@ -163,7 +163,9 @@ fun TopLevelScaffold(
 ) {
     val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
-        modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
+        // Sin barra superior NO se conecta el deslizamiento de la barra: en 1.8
+        // se tragaba todo el gesto y la pantalla de Inicio no se movía.
+        modifier = if (showTopBar) Modifier.nestedScroll(scroll.nestedScrollConnection) else Modifier,
         topBar = {
             if (showTopBar) TopAppBar(
                 title = { Text(title, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) },

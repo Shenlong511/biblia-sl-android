@@ -222,3 +222,7 @@ esas fuentes públicas y se comprobó libro por libro.
 ## Novedades versión 1.8
 
 - Inicio sin la barra con el texto "Biblia SL": el banner queda libre arriba. La donación sigue en un corazón sobre el banner.
+
+## Novedades versión 1.9
+
+- Corregido: Inicio no se podía deslizar (el gesto lo consumía la barra superior ausente).
